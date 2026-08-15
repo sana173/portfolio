@@ -1,9 +1,11 @@
 import { skillGroups } from '../data/profile'
+import Reveal from './Reveal'
+import SectionLabel from './SectionLabel'
 
 function Skills() {
   return (
-    <section className="section container" id="skills">
-      <p className="section-label">Skills</p>
+    <Reveal as="section" className="section container" id="skills">
+      <SectionLabel index="03">Skills</SectionLabel>
       <h2 className="section-title">What I bring</h2>
       <div className="skills-grid">
         {skillGroups.map((group) => (
@@ -19,7 +21,7 @@ function Skills() {
           </div>
         ))}
       </div>
-    </section>
+    </Reveal>
   )
 }
 

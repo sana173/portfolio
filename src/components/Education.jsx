@@ -1,9 +1,11 @@
 import { education } from '../data/profile'
+import Reveal from './Reveal'
+import SectionLabel from './SectionLabel'
 
 function Education() {
   return (
-    <section className="section container" id="education">
-      <p className="section-label">Education</p>
+    <Reveal as="section" className="section container" id="education">
+      <SectionLabel index="05">Education</SectionLabel>
       <h2 className="section-title">Academic background</h2>
       {education.map((item) => (
         <div className="edu-card" key={item.degree}>
@@ -12,7 +14,7 @@ function Education() {
           <p className="edu-period">{item.period}</p>
         </div>
       ))}
-    </section>
+    </Reveal>
   )
 }
 

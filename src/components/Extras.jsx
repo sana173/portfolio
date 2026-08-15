@@ -1,9 +1,11 @@
 import { extracurricular, languages } from '../data/profile'
+import Reveal from './Reveal'
+import SectionLabel from './SectionLabel'
 
 function Extras() {
   return (
-    <section className="section container" id="extras">
-      <p className="section-label">Beyond the Classroom</p>
+    <Reveal as="section" className="section container" id="extras">
+      <SectionLabel index="06">Beyond the Classroom</SectionLabel>
       <h2 className="section-title">Extracurricular &amp; languages</h2>
       <div className="extra-grid">
         <div>
@@ -27,7 +29,7 @@ function Extras() {
           </div>
         </div>
       </div>
-    </section>
+    </Reveal>
   )
 }
 

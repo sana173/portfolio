@@ -1,9 +1,11 @@
 import { experience } from '../data/profile'
+import Reveal from './Reveal'
+import SectionLabel from './SectionLabel'
 
 function Experience() {
   return (
-    <section className="section container" id="experience">
-      <p className="section-label">Experience</p>
+    <Reveal as="section" className="section container" id="experience">
+      <SectionLabel index="04">Experience</SectionLabel>
       <h2 className="section-title">Work &amp; teaching experience</h2>
       <div className="timeline">
         {experience.map((item) => (
@@ -21,7 +23,7 @@ function Experience() {
           </div>
         ))}
       </div>
-    </section>
+    </Reveal>
   )
 }
 

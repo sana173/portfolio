@@ -1,40 +1,64 @@
 import { profile } from '../data/profile'
+import Reveal from './Reveal'
+import SectionLabel from './SectionLabel'
+import { PhoneIcon, MailIcon, LinkedinIcon, ArrowUpRightIcon } from './Icons'
+
+const rows = [
+  {
+    key: 'phone',
+    label: 'Phone',
+    value: profile.phone,
+    href: `tel:${profile.phone}`,
+    icon: PhoneIcon,
+  },
+  {
+    key: 'email',
+    label: 'Email',
+    value: profile.email,
+    href: `mailto:${profile.email}`,
+    icon: MailIcon,
+  },
+  {
+    key: 'linkedin',
+    label: 'LinkedIn',
+    value: profile.linkedin,
+    href: profile.linkedinUrl,
+    icon: LinkedinIcon,
+    external: true,
+  },
+]
 
 function Contact() {
   return (
-    <section className="section container" id="contact">
-      <p className="section-label">Contact</p>
+    <Reveal as="section" className="section container" id="contact">
+      <SectionLabel index="07">Contact</SectionLabel>
       <h2 className="section-title">Let’s connect</h2>
       <p className="contact-text">
         Open to teaching, tutoring, and mentoring opportunities alongside my engineering studies.
         Reach out via phone, email, or LinkedIn.
       </p>
       <div className="contact-list">
-        <div className="contact-row">
-          <span className="contact-row-label">Phone</span>
-          <a className="contact-row-value" href={`tel:${profile.phone}`}>
-            {profile.phone}
-          </a>
-        </div>
-        <div className="contact-row">
-          <span className="contact-row-label">Email</span>
-          <a className="contact-row-value" href={`mailto:${profile.email}`}>
-            {profile.email}
-          </a>
-        </div>
-        <div className="contact-row">
-          <span className="contact-row-label">LinkedIn</span>
+        {rows.map(({ key, label, value, href, icon: Icon, external }) => (
           <a
-            className="contact-row-value"
-            href={profile.linkedinUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+            className="contact-row"
+            key={key}
+            href={href}
+            {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
           >
-            {profile.linkedin}
+            <span className="contact-row-icon">
+              <Icon />
+            </span>
+            <span className="contact-row-body">
+              <span className="contact-row-label">{label}</span>
+              <span className="contact-row-value">{value}</span>
+            </span>
+            <span className="contact-row-arrow">
+              <ArrowUpRightIcon />
+            </span>
           </a>
-        </div>
+        ))}
       </div>
-    </section>
+    </Reveal>
   )
 }
 
